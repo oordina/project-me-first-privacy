@@ -1,0 +1,19 @@
+name: Purge Expired Deletions
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Supabase Edge Function
+        run: |
+          status=$(curl -sS -o /tmp/purge_res.json -w "%{http_code}" \
+            -X POST "https://gznulcuakaqrwqpkyidi.supabase.co/functions/v1/purge-expired-deletions" \
+            -H "x-cron-secret: ${{ secrets.PURGE_CRON_SECRET }}")
+          cat /tmp/purge_res.json
+          echo ""
+          test "$status" -eq 200
