@@ -13,6 +13,7 @@ jobs:
         run: |
           status=$(curl -sS -o /tmp/purge_res.json -w "%{http_code}" \
             -X POST "https://gznulcuakaqrwqpkyidi.supabase.co/functions/v1/purge-expired-deletions" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "x-cron-secret: ${{ secrets.PURGE_CRON_SECRET }}")
           cat /tmp/purge_res.json
           echo ""
